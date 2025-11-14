@@ -41,10 +41,13 @@ public class DemoRunner implements CommandLineRunner {
             items.put(warehouse.getProductByIndex(1), 1);
             items.put(warehouse.getProductByIndex(3), 2);
 
-            Order order = new Order(alice, items);
+            //Order order = new Order(alice, items);
 
-            checkOutService.reserveOrder(order);
-            checkOutService.cancelReservation(order);
+            items.put(warehouse.getProductByIndex(2), 3);
+
+            checkOutService.placeOrder(new Order(alice, items));
+           /* checkOutService.reserveOrder(order);
+            checkOutService.cancelReservation(order);*/
         }, "AliceThread");
 
         // === Поток 2 (Bob): оформление заказа ===
