@@ -27,4 +27,17 @@ public class AnalyticsAspect {
         analyticsService.trackProcessedOrder(order);
     }
 
+
+    @After("execution(* leverx.homework.onlineshopsb.service.CheckOutService.reserveOrder(..))")
+    public void afterReserveOrder(JoinPoint joinPoint) {
+        Order order = (Order) joinPoint.getArgs()[0];
+        analyticsService.trackReservation(order);
+    }
+
+    @After("execution(* leverx.homework.onlineshopsb.service.CheckOutService.cancelReservation(..))")
+    public void afterCancelReservation(JoinPoint joinPoint) {
+        Order order = (Order) joinPoint.getArgs()[0];
+        analyticsService.trackReservationCancellation(order);
+    }
+
 }

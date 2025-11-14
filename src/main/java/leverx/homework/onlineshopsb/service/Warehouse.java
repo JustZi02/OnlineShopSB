@@ -30,6 +30,12 @@ public class Warehouse {
         return stock;
     }
 
+    public int getProductQuantity(Product product) {
+        synchronized (this) {
+            return stock.getAll().getOrDefault(product, 0);
+        }
+    }
+
     public Product getProductByIndex(int index) {
         return stock.getAll().keySet()
                 .stream()

@@ -76,6 +76,25 @@ public class CheckOutService {
                 " processed successfully (Total: " + order.getTotalPrice() + " BYN)");
     }
 
+
+    public synchronized void reserveOrder(Order order) {
+        order.setStatus(OrderStatus.RESERVED);
+        order.getItems().forEach(warehouse::reduceStock);
+        reservedOrders.add(order);
+
+        System.out.println("RESERVED || Order for " + order.getCustomer().name() +
+                " reserved successfully (Total: " + order.getTotalPrice() + " BYN)");
+    }
+
+    public synchronized void cancelReservation(Order order) {
+        warehouse.getStockProduct().refillStock(order.getItems());
+        reservedOrders.remove(order);
+        order.setStatus(OrderStatus.CANCELLED);
+
+        System.out.println("CANCELLED || Reservation for " + order.getCustomer().name() +
+                " cancelled, items returned to stock.");
+    }
+
     public void shutdown() {
         running = false;
         executor.shutdownNow();
